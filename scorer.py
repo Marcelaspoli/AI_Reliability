@@ -1,7 +1,14 @@
 
+import re
+
+
+def normalise(text):
+    return re.sub(r"\s+", " ", str(text).strip().lower())
+
+
 def score_answer(expected, actual):
-    expected = expected.strip().lower()
-    actual = actual.strip().lower()
+    expected = normalise(expected)
+    actual = normalise(actual)
 
     if expected == actual:
         return "pass"
