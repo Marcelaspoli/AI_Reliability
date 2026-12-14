@@ -1,0 +1,12 @@
+
+id,human_status,failure_type
+1,pass,none
+2,fail,incorrect_abstention
+3,pass,none
+4,pass,none
+5,pass,none
+6,pass,none
+7,fail,policy_contradiction
+8,pass,none
+9,fail,contradictory_response
+10,pass,none
