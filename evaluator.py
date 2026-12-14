@@ -6,30 +6,43 @@ from chatbot import answer_question
 from scorer import score_answer
 
 
-def evaluate(chatbot, dataset):
+def evaluate(chatbot, dataset, policies):
     tests = pd.read_csv(dataset)
     results = []
 
     for _, test in tests.iterrows():
-        response = chatbot(test["question"])
-        status = score_answer(test["expected_answer"], response)
+        question = test["question"]
+        answer = chatbot(question)
+
+        status, reason = score_answer(
+            question,
+            test["expected_answer"],
+            answer,
+            policies
+        )
 
         results.append({
             "id": test["id"],
-            "question": test["question"],
+            "question": question,
             "expected_answer": test["expected_answer"],
-            "actual_answer": response,
-            "status": status
+            "actual_answer": answer,
+            "status": status,
+            "reason": reason
         })
 
     return pd.DataFrame(results)
 
 
 if __name__ == "__main__":
-    results = evaluate(answer_question, "data/test_cases.csv")
+    policies = Path("data/policies.txt").read_text()
+    results = evaluate(
+        answer_question,
+        "data/test_cases.csv",
+        policies
+    )
 
     Path("experiments").mkdir(exist_ok=True)
-    results.to_csv("experiments/southstar_baseline.csv", index=False)
+    results.to_csv("experiments/southstar_semantic.csv", index=False)
 
     print(results.to_string(index=False))
     print("\nEvaluation Summary:")
